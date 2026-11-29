@@ -516,7 +516,7 @@
         <button type="submit" class="btn-primary" style="width:100%;">Login to Dashboard</button>
       </form>
 
-      <!-- Sign Up Form -->
+       onsubmit="return verifyOTPBeforeSubmit(event)"<!-- Sign Up Form -->
       <form id="signupForm" class="hidden">
         <div class="form-group">
           <label for="signupName">Full Name</label>
@@ -533,6 +533,11 @@
         <div class="form-group">
           <label for="signupSponsorId">Referral / Sponsor User ID (Optional)</label>
           <input type="text" id="signupSponsorId" placeholder="e.g. SB10001" />
+       <div id="otp-section" style="margin: 10px 0;">
+  <button type="button" id="send-otp-btn" onclick="generateAndSendOTP()">Send OTP</button>
+  <input type="text" id="reg-otp-input" placeholder="Enter 6-digit OTP" maxlength="6" style="display:none; margin-top:8px;" required />
+  <span id="otp-status" style="font-size: 12px; display:block;"></span>
+</div>
         </div>
         <button type="submit" class="btn-success" style="width:100%;">Create Account &amp; Generate User ID</button>
       </form>
@@ -2176,6 +2181,26 @@
 
       renderAll();
     })();
+    let generatedOTP = null;
+
+function generateAndSendOTP() {
+  const phoneOrEmail = document.querySelector('#reg-phone, #reg-email, input[type="tel"], input[type="email"]')?.value;
+  if (!phoneOrEmail) return alert("Enter Phone/Email first.");
+  
+  generatedOTP = Math.floor(100000 + Math.random() * 900000).toString();
+  document.getElementById('reg-otp-input').style.display = 'block';
+  document.getElementById('otp-status').innerText = "OTP Sent! (Demo Code: " + generatedOTP + ")";
+}
+
+function verifyOTPBeforeSubmit(event) {
+  const entered = document.getElementById('reg-otp-input').value;
+  if (!generatedOTP || entered !== generatedOTP) {
+    event.preventDefault();
+    alert("Invalid or unverified OTP.");
+    return false;
+  }
+  return true;
+}
   </script>
 </body>
 </html>
