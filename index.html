@@ -1399,8 +1399,8 @@
 
         if (action === "new-member") {
           document.getElementById("actionModalTitle").textContent = "New Member / Refer Link";
-         
-          <div class="info-box">
+          const refText = '[https://example.com/register?ref=](https://example.com/register?ref=)' + user.userId;
+          `<div class="info-box">
               <div><strong>Your Referral User ID:</strong> <code>${user.userId}</code></div>
               <div style="margin-top:6px;">Share your User ID so new members enter <strong>${user.userId}</strong> in the Referral / Sponsor User ID field during Sign Up.</div>
               <div style="margin-top:8px;"><strong>Your Direct Referrals:</strong> ${m.directCount} &nbsp;|&nbsp; <strong>Indirect Team:</strong> ${m.indirectCount}</div>
