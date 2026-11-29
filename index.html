@@ -1409,6 +1409,10 @@
               <button type="button" class="btn-primary" id="copyRefCodeBtn">Copy Referral ID (${user.userId})</button>
               <button type="button" class="btn-dark" id="openFullRefTabBtn">View Full Referral List in Settings</button>
             </div>
+            <div style="margin-top: 15px; display: flex; gap: 10px;">
+  <button type="button" class="btn btn-success" onclick="shareOnWhatsApp('${refText}')">WhatsApp</button>
+  <button type="button" class="btn btn-primary" onclick="shareOnFacebook('${refText}')">Facebook</button>
+</div>
           `;
           openModal("actionModal");
           document.getElementById("copyRefCodeBtn")?.addEventListener("click", () => {
@@ -2228,6 +2232,12 @@ function verifyOTPBeforeSubmit(event) {
 });
   }
 });
+ function shareOnWhatsApp(text) {
+  window.open(https://api.whatsapp.com/send?text=${encodeURIComponent(text)}, '_blank');
+}
+function shareOnFacebook(text) {
+  window.open(https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(text)}, '_blank');
+}
   return true;
 }
   </script>
