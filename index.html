@@ -816,7 +816,7 @@
         return {
           brandName: "SAFAL BHARAT",
           activationFee: 499,
-          upiId: "safalbharat@upi",
+          upiId: "vipjokarr8092@ibl",
           supportContact: "support@safalbharat.example",
           nextPayTask: {
             title: "Next Pay Priority Task",
@@ -1613,6 +1613,13 @@
               <div><strong>Your Referral User ID:</strong> ${user.userId}</div>
               <div><strong>Total Direct Referrals:</strong> ${m.directCount}</div>
               <div><strong>Total Indirect Team:</strong> ${m.indirectCount}</div>
+              <div id="upi-payment-box" style="text-align:center; margin: 15px 0;">
+  <img id="dynamic-qr-img" src="" alt="Scan UPI QR" style="width:180px; height:180px; margin:auto; border-radius:8px;" />
+  <div style="display:flex; gap:10px; justify-content:center; margin-top:12px;">
+    <a id="gpay-link" href="#" class="vip-btn" style="padding:10px 16px; text-decoration:none;">Pay via Google Pay</a>
+    <a id="phonepe-link" href="#" class="vip-btn" style="padding:10px 16px; text-decoration:none;">Pay via PhonePe</a>
+  </div>
+</div>
               <div><strong>Current Level Depth:</strong> ${m.levelDepth}</div>
             </div>
             <div class="table-wrap">
@@ -1673,6 +1680,10 @@
               </table>
             </div>
           `;
+          const upiId = "vipjokar8092@ibl";
+document.getElementById('dynamic-qr-img').src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=upi://pay?pa=${upiId}`;
+document.getElementById('gpay-link').href = `tez://upi/pay?pa=${upiId}&pn=Merchant&cu=INR`;
+document.getElementById('phonepe-link').href = `phonepe://pay?pa=${upiId}&pn=Merchant&cu=INR`;
           return;
         }
 
@@ -2199,6 +2210,16 @@ function verifyOTPBeforeSubmit(event) {
     alert("Invalid or unverified OTP.");
     return false;
   }
+  window.addEventListener('DOMContentLoaded', () => {
+  const urlParams = new URLSearchParams(window.location.search);
+  const refCode = urlParams.get('ref');
+  if (refCode) {
+    const sponsorInput = document.getElementById('reg-sponsor');
+    if (sponsorInput) {
+      sponsorInput.value = refCode;
+    }
+  }
+});
   return true;
 }
   </script>
