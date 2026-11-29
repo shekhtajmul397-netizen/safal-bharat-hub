@@ -1,0 +1,2181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Safal Bharat — Task, Referral & Admin Hub</title>
+  <style>
+    :root {
+      --bg-dark: #0f172a;
+      --bg-panel: #1e293b;
+      --bg-card: #ffffff;
+      --bg-muted: #f1f5f9;
+      --text-dark: #0f172a;
+      --text-muted: #64748b;
+      --border: #cbd5e1;
+      --primary: #0ea5e9;
+      --primary-dark: #0284c7;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --purple: #7c3aed;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #312e81 100%);
+      color: var(--text-dark);
+      min-height: 100vh;
+      padding-bottom: 48px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Top Header */
+    .top-header {
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 14px 18px;
+      color: #fff;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #f59e0b, #ef4444);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge-active {
+      background: rgba(22, 163, 74, 0.2);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.4);
+    }
+
+    .badge-inactive {
+      background: rgba(220, 38, 38, 0.22);
+      color: #fca5a5;
+      border: 1px solid rgba(248, 113, 113, 0.45);
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      opacity: 0.96;
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-warning { background: var(--warning); color: #fff; }
+    .btn-purple { background: var(--purple); color: #fff; }
+    .btn-dark { background: #334155; color: #fff; }
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    /* Ad Banner */
+    .ad-banner {
+      background: linear-gradient(90deg, #fef08a, #fde047, #fb923c);
+      color: #1e293b;
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    .ad-banner.visible {
+      display: flex;
+    }
+
+    /* Auth Card */
+    .auth-wrapper {
+      max-width: 480px;
+      margin: 24px auto;
+      background: var(--bg-card);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      background: var(--bg-muted);
+      padding: 5px;
+      border-radius: 10px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 9px;
+      border-radius: 8px;
+    }
+
+    .tab-btn.active {
+      background: #fff;
+      color: var(--text-dark);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #334155;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      background: #fff;
+      color: var(--text-dark);
+    }
+
+    /* Front Page Action Icons Grid */
+    .section-card {
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+    }
+
+    .action-tile {
+      border-radius: 10px;
+      padding: 13px 10px;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 12.5px;
+      min-height: 76px;
+    }
+
+    .tile-rose { background: linear-gradient(135deg, #e11d48, #be123c); }
+    .tile-teal { background: linear-gradient(135deg, #0d9488, #0f766e); }
+    .tile-blue { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
+    .tile-emerald { background: linear-gradient(135deg, #059669, #047857); }
+    .tile-amber { background: linear-gradient(135deg, #d97706, #b45309); }
+    .tile-purple { background: linear-gradient(135deg, #7c3aed, #6d28d9); }
+    .tile-indigo { background: linear-gradient(135deg, #4f46e5, #4338ca); }
+    .tile-slate { background: linear-gradient(135deg, #334155, #1e293b); }
+
+    .count-pill {
+      background: rgba(255, 255, 255, 0.25);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+    }
+
+    /* Metric Cards Grid (through EARNING & WITHDRAWAL) */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+    }
+
+    .metric-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .metric-box:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .metric-val {
+      font-size: 20px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+
+    .metric-lbl {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    /* Rank Packaging Table */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+    }
+
+    th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    .status-pill {
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-block;
+    }
+
+    .pill-pending { background: #fef3c7; color: #92400e; }
+    .pill-approved { background: #dcfce7; color: #166534; }
+    .pill-rejected { background: #fee2e2; color: #991b1b; }
+    .pill-active { background: #dbeafe; color: #1e40af; }
+
+    /* Modal Backdrop */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #fff;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 720px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .close-x {
+      background: #f1f5f9;
+      color: #0f172a;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    .sub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 10px;
+    }
+
+    .sub-tab-btn {
+      background: #f1f5f9;
+      color: #334155;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+    }
+
+    .sub-tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .info-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+      font-size: 13.5px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+      z-index: 2000;
+      display: none;
+    }
+
+    .toast.show {
+      display: block;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Header with Single Profile Button -->
+    <header class="top-header">
+      <div class="brand-box">
+        <div class="brand-logo" id="headerBrandLogo">SB</div>
+        <div>
+          <div class="brand-title" id="headerBrandName">SAFAL BHARAT</div>
+          <div class="brand-sub" id="headerClock">Loading date &amp; day...</div>
+        </div>
+      </div>
+
+      <div class="header-actions" id="headerActions">
+        <button type="button" class="btn-outline" data-open-modal="adminLoginModal">Admin Panel</button>
+        <button type="button" class="btn-primary hidden" id="topProfileBtn" data-open-modal="profileModal">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          Profile
+        </button>
+        <button type="button" class="btn-danger hidden" id="logoutBtn">Logout</button>
+      </div>
+    </header>
+
+    <!-- Optional Admin-Controlled Ad Banner -->
+    <div class="ad-banner" id="adBanner">
+      <div>
+        <strong id="adTitle">Featured Announcement</strong>
+        <span id="adText">Complete your daily assigned tasks and track team referrals.</span>
+      </div>
+      <a id="adLink" href="#tasks" target="_blank" rel="noopener noreferrer" class="btn-dark" style="text-decoration:none;padding:7px 12px;border-radius:8px;font-size:12px;">Open Link</a>
+    </div>
+
+    <!-- User Registration / Login Screen -->
+    <section class="auth-wrapper" id="authSection">
+      <div class="tabs">
+        <button type="button" class="tab-btn active" id="showLoginTab">Login</button>
+        <button type="button" class="tab-btn" id="showSignupTab">Sign Up (Register)</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginIdentifier">User ID or Mobile Number</label>
+          <input type="text" id="loginIdentifier" placeholder="e.g. SB10001 or 9876543210" required />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" placeholder="Enter your password" required />
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%;">Login to Dashboard</button>
+      </form>
+
+      <!-- Sign Up Form -->
+      <form id="signupForm" class="hidden">
+        <div class="form-group">
+          <label for="signupName">Full Name</label>
+          <input type="text" id="signupName" placeholder="Enter your full name" required />
+        </div>
+        <div class="form-group">
+          <label for="signupMobile">Mobile Number</label>
+          <input type="tel" id="signupMobile" placeholder="10-digit mobile number" required />
+        </div>
+        <div class="form-group">
+          <label for="signupPassword">Create Password</label>
+          <input type="password" id="signupPassword" placeholder="Create a password" required />
+        </div>
+        <div class="form-group">
+          <label for="signupSponsorId">Referral / Sponsor User ID (Optional)</label>
+          <input type="text" id="signupSponsorId" placeholder="e.g. SB10001" />
+        </div>
+        <button type="submit" class="btn-success" style="width:100%;">Create Account &amp; Generate User ID</button>
+      </form>
+    </section>
+
+    <!-- Front Page Dashboard (Visible After User Login) -->
+    <main id="dashboardSection" class="hidden">
+      <!-- User Summary Bar -->
+      <div class="section-card" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+        <div>
+          <div style="font-size:16px;font-weight:800;">
+            Welcome, <span id="dashUserName">User</span> — ID: <span id="dashUserId" style="color:#0284c7;">SB10001</span>
+          </div>
+          <div style="font-size:12.5px;color:#475569;margin-top:4px;">
+            Sponsor ID: <strong id="dashSponsorId">None</strong> &nbsp;|&nbsp;
+            Account Status: <span id="dashStatusBadge" class="badge badge-inactive">INACTIVE (Pay via Gateway)</span>
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button type="button" class="btn-dark" id="copyUserIdBtn">Copy User ID</button>
+          <button type="button" class="btn-warning" data-open-modal="profileModal" data-profile-tab="settings-gateway">Activate / Payment Gateway</button>
+        </div>
+      </div>
+
+      <!-- Front Page Action Icons -->
+      <div class="section-card">
+        <div class="section-title">
+          <span>Quick Actions &amp; Tasks</span>
+          <span style="font-size:12px;color:#64748b;" id="autoTaskNotice">Auto Daily Tasks Enabled</span>
+        </div>
+        <div class="action-grid">
+          <button type="button" class="action-tile tile-rose" data-action="due-task">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span>DUE TASK</span>
+            <span class="count-pill" id="dueTaskCountBadge">0 Due</span>
+          </button>
+
+          <button type="button" class="action-tile tile-teal" data-action="daily-task">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 11l3 3L22 4"></path>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+            </svg>
+            <span>DAILY TASK</span>
+            <span class="count-pill" id="completedTaskCountBadge">0 Done</span>
+          </button>
+
+          <button type="button" class="action-tile tile-blue" data-action="new-member">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="8.5" cy="7" r="4"></circle>
+              <line x1="20" y1="8" x2="20" y2="14"></line>
+              <line x1="23" y1="11" x2="17" y2="11"></line>
+            </svg>
+            <span>NEW MEMBER</span>
+            <span class="count-pill">Refer &amp; Join</span>
+          </button>
+
+          <button type="button" class="action-tile tile-emerald" data-action="my-award">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="8" r="7"></circle>
+              <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+            </svg>
+            <span>MY AWARD</span>
+            <span class="count-pill" id="awardRankBadge">MEMBER</span>
+          </button>
+
+          <button type="button" class="action-tile tile-purple" data-action="next-pay-task">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+              <line x1="2" y1="10" x2="22" y2="10"></line>
+            </svg>
+            <span>NEXT PAY TASK</span>
+            <span class="count-pill" id="nextPayRewardBadge">₹0</span>
+          </button>
+
+          <button type="button" class="action-tile tile-amber" data-action="withdraw">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="1" x2="12" y2="23"></line>
+              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+            </svg>
+            <span>WITHDRAWAL</span>
+            <span class="count-pill" id="withdrawBtnBal">₹0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Front Page Metrics Through EARNING & WITHDRAWAL -->
+      <div class="section-card">
+        <div class="section-title">
+          <span>Account &amp; Team Overview</span>
+        </div>
+        <div class="metrics-grid">
+          <div class="metric-box" data-action="my-award">
+            <div class="metric-val" id="mMemberRank">MEMBER</div>
+            <div class="metric-lbl">MEMBER</div>
+          </div>
+          <div class="metric-box" data-action="daily-task">
+            <div class="metric-val" id="mTodayTask">₹0</div>
+            <div class="metric-lbl">TODAY TASK</div>
+          </div>
+          <div class="metric-box" data-action="open-income">
+            <div class="metric-val" id="mIncome">₹0</div>
+            <div class="metric-lbl">INCOME</div>
+          </div>
+          <div class="metric-box" data-action="open-referrals">
+            <div class="metric-val" id="mLevel">0</div>
+            <div class="metric-lbl">LEVEL</div>
+          </div>
+          <div class="metric-box" data-action="open-referrals">
+            <div class="metric-val" id="mDirect1">0</div>
+            <div class="metric-lbl">DIRECT</div>
+          </div>
+          <div class="metric-box" data-action="open-income">
+            <div class="metric-val" id="mReward1">₹0</div>
+            <div class="metric-lbl">REWARD INCOME</div>
+          </div>
+          <div class="metric-box" data-action="open-referrals">
+            <div class="metric-val" id="mDirect2">0</div>
+            <div class="metric-lbl">DIRECT</div>
+          </div>
+          <div class="metric-box" data-action="open-referrals">
+            <div class="metric-val" id="mIndirect">0</div>
+            <div class="metric-lbl">INDIRECT</div>
+          </div>
+          <div class="metric-box" data-action="open-income">
+            <div class="metric-val" id="mDailyLevelIncome">₹0</div>
+            <div class="metric-lbl">DAILY LEVEL INCOME</div>
+          </div>
+          <div class="metric-box" data-action="open-income">
+            <div class="metric-val" id="mReward2">₹0</div>
+            <div class="metric-lbl">REWARD INCOME</div>
+          </div>
+          <div class="metric-box" data-action="open-income">
+            <div class="metric-val" id="mEarning">₹0</div>
+            <div class="metric-lbl">EARNING</div>
+          </div>
+          <div class="metric-box" data-action="withdraw">
+            <div class="metric-val" id="mWithdrawal">₹0</div>
+            <div class="metric-lbl">WITHDRAWAL</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RANK PACKAGING Directly Below EARNING & WITHDRAWAL -->
+      <div class="section-card">
+        <div class="section-title">
+          <span>RANK PACKAGING</span>
+          <span style="font-size:12px;color:#64748b;">Unlock ranks as your direct &amp; indirect team grows</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>SR</th>
+                <th>RANK</th>
+                <th>DIRECT REQ</th>
+                <th>INDIRECT REQ</th>
+                <th>REWARD PERK</th>
+                <th>STATUS</th>
+              </tr>
+            </thead>
+            <tbody id="rankPackagingBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Task Execution / Info Modal -->
+  <div class="modal-backdrop" id="actionModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title" id="actionModalTitle">Action</div>
+        <button type="button" class="close-x" data-close-modal="actionModal">&times;</button>
+      </div>
+      <div id="actionModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Profile -> Settings Modal -->
+  <div class="modal-backdrop" id="profileModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title">Profile &gt; Settings</div>
+        <button type="button" class="close-x" data-close-modal="profileModal">&times;</button>
+      </div>
+
+      <div class="sub-tabs" id="profileTabs">
+        <button type="button" class="sub-tab-btn active" data-ptab="settings-overview">Profile Overview</button>
+        <button type="button" class="sub-tab-btn" data-ptab="settings-gateway">Payment Gateway</button>
+        <button type="button" class="sub-tab-btn" data-ptab="settings-referrals">Referrals</button>
+        <button type="button" class="sub-tab-btn" data-ptab="settings-income">Income &amp; Summary</button>
+        <button type="button" class="sub-tab-btn" data-ptab="settings-password">Change Password</button>
+        <button type="button" class="sub-tab-btn" data-ptab="settings-help">Help &amp; Support</button>
+      </div>
+
+      <div id="profileTabContent"></div>
+    </div>
+  </div>
+
+  <!-- Admin Login Modal -->
+  <div class="modal-backdrop" id="adminLoginModal">
+    <div class="modal-card" style="max-width:440px;">
+      <div class="modal-header">
+        <div class="modal-title">Admin Panel Login</div>
+        <button type="button" class="close-x" data-close-modal="adminLoginModal">&times;</button>
+      </div>
+      <form id="adminLoginForm">
+        <div class="info-box">
+          Default Admin Credentials: <strong>admin</strong> / <strong>admin123</strong> (you can change them inside Admin Panel).
+        </div>
+        <div class="form-group">
+          <label for="adminIdInput">Admin ID</label>
+          <input type="text" id="adminIdInput" required placeholder="Enter Admin ID" />
+        </div>
+        <div class="form-group">
+          <label for="adminPassInput">Admin Password</label>
+          <input type="password" id="adminPassInput" required placeholder="Enter Admin Password" />
+        </div>
+        <button type="submit" class="btn-purple" style="width:100%;">Unlock Admin Panel</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Full Admin Panel Modal -->
+  <div class="modal-backdrop" id="adminPanelModal">
+    <div class="modal-card" style="max-width:960px;">
+      <div class="modal-header">
+        <div class="modal-title">Admin Control Center</div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn-danger" id="adminLockBtn" style="padding:6px 10px;font-size:12px;">Lock Admin</button>
+          <button type="button" class="close-x" data-close-modal="adminPanelModal">&times;</button>
+        </div>
+      </div>
+
+      <div class="sub-tabs" id="adminTabs">
+        <button type="button" class="sub-tab-btn active" data-atab="admin-overview">Overview &amp; Metrics</button>
+        <button type="button" class="sub-tab-btn" data-atab="admin-tasks">Tasks &amp; Links</button>
+        <button type="button" class="sub-tab-btn" data-atab="admin-ads">Ads &amp; Branding</button>
+        <button type="button" class="sub-tab-btn" data-atab="admin-withdrawals">Withdrawals</button>
+        <button type="button" class="sub-tab-btn" data-atab="admin-users">Customers &amp; Activity</button>
+      </div>
+
+      <div id="adminTabContent"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastBox"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "safal_bharat_hub_v1";
+
+      const RANK_TIERS = [
+        { sr: 1, rank: "MEMBER", directReq: 0, indirectReq: 0, perk: "Starter Access" },
+        { sr: 2, rank: "STAR", directReq: 3, indirectReq: 5, perk: "₹150 Rank Bonus" },
+        { sr: 3, rank: "SUPER STAR", directReq: 8, indirectReq: 15, perk: "₹450 Rank Bonus" },
+        { sr: 4, rank: 0 ? "" : "GOLD", directReq: 15, indirectReq: 35, perk: "₹1,200 Rank Bonus" },
+        { sr: 5, rank: "ROYAL GOLD", directReq: 25, indirectReq: 70, perk: "₹3,000 Rank Bonus" },
+        { sr: 6, rank: "DIAMOND", directReq: 50, indirectReq: 150, perk: "₹8,000 Rank Bonus" }
+      ];
+
+      function todayStr() {
+        const d = new Date();
+        const yyyy = d.getFullYear();
+        const mm = String(d.getMonth() + 1).padStart(2, "0");
+        const dd = String(d.getDate()).padStart(2, "0");
+        return `${yyyy}-${mm}-${dd}`;
+      }
+
+      function defaultState() {
+        const today = todayStr();
+        return {
+          brandName: "SAFAL BHARAT",
+          activationFee: 499,
+          upiId: "safalbharat@upi",
+          supportContact: "support@safalbharat.example",
+          nextPayTask: {
+            title: "Next Pay Priority Task",
+            reward: 50,
+            link: "https://example.com/next-pay-task",
+            visible: true
+          },
+          adBanner: {
+            enabled: true,
+            title: "Daily Task & Referral Hub",
+            text: "Activate your ID via Payment Gateway to unlock daily tasks, referral tracking, and withdrawals.",
+            link: "https://example.com/offer"
+          },
+          adminAuth: {
+            adminId: "admin",
+            adminPass: "admin123"
+          },
+          lastAutoRolloverDate: today,
+          simulatedDayOffset: 0,
+          nextUserSeq: 10001,
+          currentUserId: null,
+          adminLoggedIn: false,
+          users: [],
+          tasks: [
+            {
+              id: "TSK-101",
+              title: "Sponsored Link Visit #1",
+              url: "https://example.com/task-1",
+              reward: 25,
+              visible: true,
+              assignedDate: today
+            },
+            {
+              id: "TSK-102",
+              title: "Partner Offer Check #2",
+              url: "https://example.com/task-2",
+              reward: 25,
+              visible: true,
+              assignedDate: today
+            }
+          ],
+          withdrawals: [],
+          activityLogs: []
+        };
+      }
+
+      let state = loadState();
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            const init = defaultState();
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(init));
+            return init;
+          }
+          return Object.assign(defaultState(), JSON.parse(raw));
+        } catch (err) {
+          return defaultState();
+        }
+      }
+
+      function saveState() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toastBox");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => el.classList.remove("show"), 3200);
+      }
+
+      function getCurrentUser() {
+        if (!state.currentUserId) return null;
+        return state.users.find((u) => u.userId === state.currentUserId) || null;
+      }
+
+      function getEffectiveDateKey() {
+        const d = new Date();
+        d.setDate(d.getDate() + (state.simulatedDayOffset || 0));
+        const yyyy = d.getFullYear();
+        const mm = String(d.getMonth() + 1).padStart(2, "0");
+        const dd = String(d.getDate()).padStart(2, "0");
+        return `${yyyy}-${mm}-${dd} (Day +${state.simulatedDayOffset || 0})`;
+      }
+
+      function addActivity(actorId, type, detail, amount) {
+        state.activityLogs.unshift({
+          id: "ACT-" + Date.now() + "-" + Math.floor(Math.random() * 1000),
+          actorId: actorId || "SYSTEM",
+          type,
+          detail,
+          amount: Number(amount || 0),
+          dateKey: getEffectiveDateKey(),
+          timestamp: new Date().toLocaleString()
+        });
+        if (state.activityLogs.length > 200) {
+          state.activityLogs.length = 200;
+        }
+      }
+
+      // Automatic Daily Task Rollover
+      function ensureDailyTasks() {
+        const currentDay = getEffectiveDateKey();
+        if (state.lastAutoRolloverDate !== currentDay) {
+          state.lastAutoRolloverDate = currentDay;
+          state.tasks.forEach((t) => {
+            t.assignedDate = currentDay;
+          });
+          state.users.forEach((u) => {
+            u.completedTaskIdsToday = [];
+            u.todayTaskIncome = 0;
+            u.nextPayClaimedToday = false;
+          });
+          addActivity("SYSTEM", "AUTO_DAILY_TASK", `Automatic daily tasks assigned for ${currentDay}`, 0);
+          saveState();
+        }
+      }
+
+      function computeUserMetrics(user) {
+        const directUsers = state.users.filter((u) => u.sponsorId === user.userId);
+        const directCount = directUsers.length;
+
+        let indirectCount = 0;
+        let queue = directUsers.map((u) => u.userId);
+        const visited = new Set([user.userId, ...queue]);
+        while (queue.length > 0) {
+          const nextQueue = [];
+          for (const sponsor of queue) {
+            const children = state.users.filter((u) => u.sponsorId === sponsor);
+            for (const ch of children) {
+              if (!visited.has(ch.userId)) {
+                visited.add(ch.userId);
+                indirectCount += 1;
+                nextQueue.push(ch.userId);
+              }
+            }
+          }
+          queue = nextQueue;
+        }
+
+        const levelDepth = directCount === 0 ? 0 : indirectCount === 0 ? 1 : 2;
+
+        let currentRank = "MEMBER";
+        for (const tier of RANK_TIERS) {
+          if (directCount >= tier.directReq && indirectCount >= tier.indirectReq) {
+            currentRank = tier.rank;
+          }
+        }
+
+        const selfIncome = Number(user.selfTaskIncome || 0) + Number(user.nextPayIncome || 0);
+        const oneTimeLevelIncome = Number(user.referralBonusIncome || 0);
+        const dailyLevelIncome = Number(user.dailyLevelIncome || 0);
+        const returnPackageIncome = 0;
+        const rewardIncome = Number(user.rewardIncome || 0);
+        const bonanzaIncome = 0;
+
+        const earningsTotal =
+          selfIncome +
+          oneTimeLevelIncome +
+          dailyLevelIncome +
+          returnPackageIncome +
+          rewardIncome +
+          bonanzaIncome;
+
+        const userWithdrawals = state.withdrawals.filter((w) => w.userId === user.userId);
+        const approvedWithdrawals = userWithdrawals
+          .filter((w) => w.status === "APPROVED")
+          .reduce((sum, w) => sum + Number(w.amount || 0), 0);
+        const pendingWithdrawals = userWithdrawals
+          .filter((w) => w.status === "PENDING")
+          .reduce((sum, w) => sum + Number(w.amount || 0), 0);
+
+        const walletBalance = Math.max(0, earningsTotal - approvedWithdrawals - pendingWithdrawals);
+
+        return {
+          directCount,
+          indirectCount,
+          levelDepth,
+          currentRank,
+          selfIncome,
+          oneTimeLevelIncome,
+          dailyLevelIncome,
+          returnPackageIncome,
+          rewardIncome,
+          bonanzaIncome,
+          earningsTotal,
+          approvedWithdrawals,
+          pendingWithdrawals,
+          walletBalance,
+          directUsers
+        };
+      }
+
+      function renderAll() {
+        ensureDailyTasks();
+
+        const effectiveKey = getEffectiveDateKey();
+        document.getElementById("headerClock").textContent = `${effectiveKey} • ${new Date().toLocaleTimeString()}`;
+        document.getElementById("headerBrandName").textContent = state.brandName || "SAFAL BHARAT";
+        const words = (state.brandName || "SB").trim().split(/\s+/);
+        const initials = words.length > 1
+          ? (words[0][0] + words[1][0]).toUpperCase()
+          : (state.brandName || "SB").slice(0, 2).toUpperCase();
+        document.getElementById("headerBrandLogo").textContent = initials;
+
+        // Ad Banner
+        const adEl = document.getElementById("adBanner");
+        if (state.adBanner && state.adBanner.enabled) {
+          adEl.classList.add("visible");
+          document.getElementById("adTitle").textContent = state.adBanner.title || "Announcement";
+          document.getElementById("adText").textContent = state.adBanner.text || "";
+          const adLink = document.getElementById("adLink");
+          adLink.href = state.adBanner.link || "#";
+        } else {
+          adEl.classList.remove("visible");
+        }
+
+        const user = getCurrentUser();
+        const authSection = document.getElementById("authSection");
+        const dashboardSection = document.getElementById("dashboardSection");
+        const topProfileBtn = document.getElementById("topProfileBtn");
+        const logoutBtn = document.getElementById("logoutBtn");
+
+        if (!user) {
+          authSection.classList.remove("hidden");
+          dashboardSection.classList.add("hidden");
+          topProfileBtn.classList.add("hidden");
+          logoutBtn.classList.add("hidden");
+          return;
+        }
+
+        authSection.classList.add("hidden");
+        dashboardSection.classList.remove("hidden");
+        topProfileBtn.classList.remove("hidden");
+        logoutBtn.classList.remove("hidden");
+
+        const m = computeUserMetrics(user);
+
+        document.getElementById("dashUserName").textContent = user.name;
+        document.getElementById("dashUserId").textContent = user.userId;
+        document.getElementById("dashSponsorId").textContent = user.sponsorId || "None";
+
+        const badge = document.getElementById("dashStatusBadge");
+        if (user.isActive) {
+          badge.className = "badge badge-active";
+          badge.textContent = "ACTIVE (Payment Received)";
+        } else {
+          badge.className = "badge badge-inactive";
+          badge.textContent = "INACTIVE (Pay via Gateway to Activate)";
+        }
+
+        const visibleTasks = state.tasks.filter((t) => t.visible);
+        const doneSet = new Set(user.completedTaskIdsToday || []);
+        const dueTasks = visibleTasks.filter((t) => !doneSet.has(t.id));
+
+        document.getElementById("dueTaskCountBadge").textContent = `${dueTasks.length} Due`;
+        document.getElementById("completedTaskCountBadge").textContent = `${doneSet.size} Done`;
+        document.getElementById("awardRankBadge").textContent = m.currentRank;
+        document.getElementById("nextPayRewardBadge").textContent = `₹${Number(state.nextPayTask.reward || 0)}`;
+        document.getElementById("withdrawBtnBal").textContent = `₹${m.walletBalance}`;
+
+        // Front Page Metrics Through EARNING & WITHDRAWAL
+        document.getElementById("mMemberRank").textContent = m.currentRank;
+        document.getElementById("mTodayTask").textContent = `₹${Number(user.todayTaskIncome || 0)}`;
+        document.getElementById("mIncome").textContent = `₹${m.walletBalance}`;
+        document.getElementById("mLevel").textContent = String(m.levelDepth);
+        document.getElementById("mDirect1").textContent = String(m.directCount);
+        document.getElementById("mReward1").textContent = `₹${m.rewardIncome}`;
+        document.getElementById("mDirect2").textContent = String(m.directCount);
+        document.getElementById("mIndirect").textContent = String(m.indirectCount);
+        document.getElementById("mDailyLevelIncome").textContent = `₹${m.dailyLevelIncome}`;
+        document.getElementById("mReward2").textContent = `₹${m.rewardIncome}`;
+        document.getElementById("mEarning").textContent = `₹${m.earningsTotal}`;
+        document.getElementById("mWithdrawal").textContent = `₹${m.approvedWithdrawals + m.pendingWithdrawals}`;
+
+        // Rank Packaging Table
+        const rankBody = document.getElementById("rankPackagingBody");
+        rankBody.innerHTML = RANK_TIERS.map((tier) => {
+          const unlocked = m.directCount >= tier.directReq && m.indirectCount >= tier.indirectReq;
+          const isCurrent = m.currentRank === tier.rank;
+          const statusClass = unlocked ? "pill-active" : "pill-pending";
+          const statusText = isCurrent ? "CURRENT RANK" : unlocked ? "UNLOCKED" : "LOCKED";
+          return `
+            <tr>
+              <td>${tier.sr}</td>
+              <td><strong>${tier.rank}</strong></td>
+              <td>${tier.directReq}</td>
+              <td>${tier.indirectReq}</td>
+              <td>${tier.perk}</td>
+              <td><span class="status-pill ${statusClass}">${statusText}</span></td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      // Auth Tabs & Forms
+      document.getElementById("showLoginTab").addEventListener("click", () => {
+        document.getElementById("showLoginTab").classList.add("active");
+        document.getElementById("showSignupTab").classList.remove("active");
+        document.getElementById("loginForm").classList.remove("hidden");
+        document.getElementById("signupForm").classList.add("hidden");
+      });
+
+      document.getElementById("showSignupTab").addEventListener("click", () => {
+        document.getElementById("showSignupTab").classList.add("active");
+        document.getElementById("showLoginTab").classList.remove("active");
+        document.getElementById("signupForm").classList.remove("hidden");
+        document.getElementById("loginForm").classList.add("hidden");
+      });
+
+      document.getElementById("signupForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("signupName").value.trim();
+        const mobile = document.getElementById("signupMobile").value.trim();
+        const password = document.getElementById("signupPassword").value;
+        const sponsorRaw = document.getElementById("signupSponsorId").value.trim().toUpperCase();
+
+        if (!name || !mobile || !password) return;
+
+        const existingMobile = state.users.find((u) => u.mobile === mobile);
+        if (existingMobile) {
+          showToast("Mobile number already registered. Please login.");
+          return;
+        }
+
+        const validSponsor = sponsorRaw && state.users.some((u) => u.userId === sponsorRaw) ? sponsorRaw : "";
+        const userId = "SB" + state.nextUserSeq;
+        state.nextUserSeq += 1;
+
+        const newUser = {
+          userId,
+          name,
+          mobile,
+          password,
+          sponsorId: validSponsor,
+          isActive: false,
+          paymentReceivedTotal: 0,
+          payoutUpi: "",
+          selfTaskIncome: 0,
+          nextPayIncome: 0,
+          todayTaskIncome: 0,
+          referralBonusIncome: 0,
+          dailyLevelIncome: 0,
+          rewardIncome: 0,
+          completedTaskIdsToday: [],
+          nextPayClaimedToday: false,
+          createdAt: new Date().toLocaleString()
+        };
+
+        state.users.push(newUser);
+        state.currentUserId = userId;
+        addActivity(userId, "USER_REGISTER", `Registered ${name} (${mobile})${validSponsor ? " under " + validSponsor : ""}`, 0);
+        saveState();
+        e.target.reset();
+        renderAll();
+        showToast(`Account created! Your User ID is ${userId}`);
+      });
+
+      document.getElementById("loginForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const identifier = document.getElementById("loginIdentifier").value.trim();
+        const password = document.getElementById("loginPassword").value;
+
+        const user = state.users.find(
+          (u) => (u.userId.toUpperCase() === identifier.toUpperCase() || u.mobile === identifier) && u.password === password
+        );
+
+        if (!user) {
+          showToast("Invalid User ID/Mobile or Password.");
+          return;
+        }
+
+        state.currentUserId = user.userId;
+        addActivity(user.userId, "USER_LOGIN", `User ${user.userId} logged in`, 0);
+        saveState();
+        e.target.reset();
+        renderAll();
+        showToast(`Welcome back, ${user.name}!`);
+      });
+
+      document.getElementById("logoutBtn").addEventListener("click", () => {
+        const uid = state.currentUserId;
+        state.currentUserId = null;
+        if (uid) addActivity(uid, "USER_LOGOUT", `User ${uid} logged out`, 0);
+        saveState();
+        renderAll();
+        showToast("Logged out.");
+      });
+
+      document.getElementById("copyUserIdBtn").addEventListener("click", () => {
+        const user = getCurrentUser();
+        if (!user) return;
+        navigator.clipboard?.writeText(user.userId);
+        showToast(`Copied User ID: ${user.userId}`);
+      });
+
+      // Modal Helpers
+      function openModal(id) {
+        document.getElementById(id).classList.add("open");
+      }
+
+      function closeModal(id) {
+        document.getElementById(id).classList.remove("open");
+      }
+
+      document.querySelectorAll("[data-close-modal]").forEach((btn) => {
+        btn.addEventListener("click", () => closeModal(btn.getAttribute("data-close-modal")));
+      });
+
+      document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
+        backdrop.addEventListener("click", (e) => {
+          if (e.target === backdrop) backdrop.classList.remove("open");
+        });
+      });
+
+      document.getElementById("topProfileBtn").addEventListener("click", () => {
+        renderProfileTab("settings-overview");
+        openModal("profileModal");
+      });
+
+      document.querySelector('[data-open-modal="profileModal"]').addEventListener("click", () => {
+        renderProfileTab("settings-gateway");
+        openModal("profileModal");
+      });
+
+      document.querySelector('[data-open-modal="adminLoginModal"]').addEventListener("click", () => {
+        if (state.adminLoggedIn) {
+          renderAdminTab("admin-overview");
+          openModal("adminPanelModal");
+        } else {
+          openModal("adminLoginModal");
+        }
+      });
+
+      // Front Page Action & Metric Click Delegation
+      document.addEventListener("click", (e) => {
+        const trigger = e.target.closest("[data-action]");
+        if (!trigger) return;
+        const action = trigger.getAttribute("data-action");
+        handleDashboardAction(action);
+      });
+
+      function requireActiveUser(user) {
+        if (!user.isActive) {
+          showToast("Your ID is INACTIVE. Complete Payment Gateway activation first.");
+          renderProfileTab("settings-gateway");
+          openModal("profileModal");
+          return false;
+        }
+        return true;
+      }
+
+      function handleDashboardAction(action) {
+        const user = getCurrentUser();
+        if (!user) return;
+        const m = computeUserMetrics(user);
+
+        if (action === "due-task" || action === "daily-task") {
+          const visibleTasks = state.tasks.filter((t) => t.visible);
+          const doneSet = new Set(user.completedTaskIdsToday || []);
+          const listToShow = action === "due-task"
+            ? visibleTasks.filter((t) => !doneSet.has(t.id))
+            : visibleTasks;
+
+          document.getElementById("actionModalTitle").textContent =
+            action === "due-task" ? "Due Tasks (Assigned by Admin)" : "Daily Tasks Log";
+
+          if (!user.isActive) {
+            document.getElementById("actionModalBody").innerHTML = `
+              <div class="info-box" style="border-color:#fca5a5;background:#fef2f2;">
+                <strong>Account Inactive:</strong> Your ID (${user.userId}) is not yet workable. Complete payment via <strong>Profile &gt; Settings &gt; Payment Gateway</strong> to unlock task earnings.
+              </div>
+              <button type="button" class="btn-warning" id="goGatewayFromTaskBtn">Open Payment Gateway</button>
+            `;
+            openModal("actionModal");
+            document.getElementById("goGatewayFromTaskBtn")?.addEventListener("click", () => {
+              closeModal("actionModal");
+              renderProfileTab("settings-gateway");
+              openModal("profileModal");
+            });
+            return;
+          }
+
+          if (listToShow.length === 0) {
+            document.getElementById("actionModalBody").innerHTML = `
+              <div class="info-box">No tasks available in this list right now. Check back tomorrow or ask Admin to publish tasks.</div>
+            `;
+          } else {
+            document.getElementById("actionModalBody").innerHTML = listToShow.map((t) => {
+              const isDone = doneSet.has(t.id);
+              return `
+                <div class="info-box" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+                  <div>
+                    <div><strong>${t.title}</strong> (${t.id}) — Reward: <strong>₹${t.reward}</strong></div>
+                    <div style="font-size:12px;color:#475569;word-break:break-all;">Link: <a href="${t.url}" target="_blank" rel="noopener noreferrer">${t.url}</a></div>
+                  </div>
+                  <div>
+                    ${isDone
+                      ? `<span class="status-pill pill-approved">COMPLETED</span>`
+                      : `<button type="button" class="btn-success complete-task-btn" data-task-id="${t.id}">Complete Task (+₹${t.reward})</button>`}
+                  </div>
+                </div>
+              `;
+            }).join("");
+
+            document.querySelectorAll(".complete-task-btn").forEach((btn) => {
+              btn.addEventListener("click", () => {
+                const taskId = btn.getAttribute("data-task-id");
+                const taskObj = state.tasks.find((item) => item.id === taskId);
+                if (!taskObj) return;
+                const currentDone = new Set(user.completedTaskIdsToday || []);
+                if (currentDone.has(taskId)) return;
+
+                currentDone.add(taskId);
+                user.completedTaskIdsToday = Array.from(currentDone);
+                const rewardAmt = Number(taskObj.reward || 0);
+                user.selfTaskIncome = Number(user.selfTaskIncome || 0) + rewardAmt;
+                user.todayTaskIncome = Number(user.todayTaskIncome || 0) + rewardAmt;
+
+                // Credit small level bonus to sponsor if active
+                if (user.sponsorId) {
+                  const sponsor = state.users.find((sp) => sp.userId === user.sponsorId);
+                  if (sponsor && sponsor.isActive) {
+                    const lvlBonus = Math.max(1, Math.round(rewardAmt * 0.1));
+                    sponsor.dailyLevelIncome = Number(sponsor.dailyLevelIncome || 0) + lvlBonus;
+                  }
+                }
+
+                addActivity(user.userId, "TASK_COMPLETED", `Completed ${taskObj.title} (${taskObj.id})`, rewardAmt);
+                saveState();
+                renderAll();
+                handleDashboardAction(action);
+                showToast(`Task completed! ₹${rewardAmt} added.`);
+              });
+            });
+          }
+
+          openModal("actionModal");
+          return;
+        }
+
+        if (action === "next-pay-task") {
+          document.getElementById("actionModalTitle").textContent = "Next Pay Task";
+          const np = state.nextPayTask || { title: "Next Pay Task", reward: 50, link: "#", visible: true };
+          const claimed = Boolean(user.nextPayClaimedToday);
+
+          document.getElementById("actionModalBody").innerHTML = `
+            <div class="info-box">
+              <div><strong>Task Name:</strong> ${np.title}</div>
+              <div><strong>Reward Amount:</strong> ₹${np.reward}</div>
+              <div><strong>Task Link:</strong> <a href="${np.link}" target="_blank" rel="noopener noreferrer">${np.link}</a></div>
+              <div><strong>Today Status:</strong> ${claimed ? "Claimed Today" : "Available"}</div>
+            </div>
+            ${!user.isActive
+              ? `<div class="info-box" style="background:#fef2f2;border-color:#fca5a5;">Activate your ID via Payment Gateway first to claim Next Pay Task rewards.</div>`
+              : claimed
+                ? `<button type="button" class="btn-dark" disabled>Already Claimed Today</button>`
+                : `<button type="button" class="btn-purple" id="claimNextPayBtn">Claim Next Pay Task (+₹${np.reward})</button>`}
+          `;
+
+          openModal("actionModal");
+          document.getElementById("claimNextPayBtn")?.addEventListener("click", () => {
+            if (!requireActiveUser(user)) return;
+            if (user.nextPayClaimedToday) return;
+            const amt = Number(np.reward || 0);
+            user.nextPayClaimedToday = true;
+            user.nextPayIncome = Number(user.nextPayIncome || 0) + amt;
+            user.todayTaskIncome = Number(user.todayTaskIncome || 0) + amt;
+            addActivity(user.userId, "NEXT_PAY_TASK", `Claimed ${np.title}`, amt);
+            saveState();
+            renderAll();
+            closeModal("actionModal");
+            showToast(`Next Pay Task claimed! +₹${amt}`);
+          });
+          return;
+        }
+
+        if (action === "new-member") {
+          document.getElementById("actionModalTitle").textContent = "New Member / Refer Link";
+          const refText = `Sponsor User ID: ${user.userId} | Name: ${user.name}`;
+          document.getElementById("actionModalBody").innerHTML = `
+            <div class="info-box">
+              <div><strong>Your Referral User ID:</strong> <code>${user.userId}</code></div>
+              <div style="margin-top:6px;">Share your User ID so new members enter <strong>${user.userId}</strong> in the Referral / Sponsor User ID field during Sign Up.</div>
+              <div style="margin-top:8px;"><strong>Your Direct Referrals:</strong> ${m.directCount} &nbsp;|&nbsp; <strong>Indirect Team:</strong> ${m.indirectCount}</div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn-primary" id="copyRefCodeBtn">Copy Referral ID (${user.userId})</button>
+              <button type="button" class="btn-dark" id="openFullRefTabBtn">View Full Referral List in Settings</button>
+            </div>
+          `;
+          openModal("actionModal");
+          document.getElementById("copyRefCodeBtn")?.addEventListener("click", () => {
+            navigator.clipboard?.writeText(refText);
+            showToast("Referral details copied!");
+          });
+          document.getElementById("openFullRefTabBtn")?.addEventListener("click", () => {
+            closeModal("actionModal");
+            renderProfileTab("settings-referrals");
+            openModal("profileModal");
+          });
+          return;
+        }
+
+        if (action === "my-award") {
+          document.getElementById("actionModalTitle").textContent = "My Award & Current Rank";
+          document.getElementById("actionModalBody").innerHTML = `
+            <div class="info-box">
+              <div><strong>Current Rank:</strong> ${m.currentRank}</div>
+              <div><strong>Direct Referrals:</strong> ${m.directCount}</div>
+              <div><strong>Indirect Team:</strong> ${m.indirectCount}</div>
+              <div><strong>Reward Income Earned:</strong> ₹${m.rewardIncome}</div>
+            </div>
+            <p style="font-size:13px;color:#475569;">See the full RANK PACKAGING table on the front page for all rank requirements and perks.</p>
+          `;
+          openModal("actionModal");
+          return;
+        }
+
+        if (action === "withdraw") {
+          document.getElementById("actionModalTitle").textContent = "Withdrawal Request";
+          document.getElementById("actionModalBody").innerHTML = `
+            <div class="info-box">
+              <div><strong>Available Wallet Balance:</strong> ₹${m.walletBalance}</div>
+              <div><strong>Saved Payout UPI / Account:</strong> ${user.payoutUpi || "Not set (set in Profile > Settings > Payment Gateway)"}</div>
+            </div>
+            <form id="withdrawRequestForm">
+              <div class="form-group">
+                <label for="withdrawAmtInput">Withdrawal Amount (₹)</label>
+                <input type="number" id="withdrawAmtInput" min="1" max="${m.walletBalance}" required placeholder="Enter amount" />
+              </div>
+              <div class="form-group">
+                <label for="withdrawUpiInput">Payout UPI ID / Bank Details</label>
+                <input type="text" id="withdrawUpiInput" value="${user.payoutUpi || ""}" required placeholder="e.g. yourname@upi" />
+              </div>
+              <button type="submit" class="btn-success" style="width:100%;">Submit Withdrawal Request to Admin</button>
+            </form>
+          `;
+          openModal("actionModal");
+
+          document.getElementById("withdrawRequestForm")?.addEventListener("submit", (ev) => {
+            ev.preventDefault();
+            if (!requireActiveUser(user)) return;
+            const amt = Number(document.getElementById("withdrawAmtInput").value);
+            const payoutDest = document.getElementById("withdrawUpiInput").value.trim();
+            const freshMetrics = computeUserMetrics(user);
+
+            if (!amt || amt <= 0 || amt > freshMetrics.walletBalance) {
+              showToast("Invalid or insufficient wallet balance.");
+              return;
+            }
+
+            user.payoutUpi = payoutDest;
+            const reqObj = {
+              id: "WDR-" + Date.now(),
+              userId: user.userId,
+              userName: user.name,
+              amount: amt,
+              payoutDest,
+              status: "PENDING",
+              dateKey: getEffectiveDateKey(),
+              createdAt: new Date().toLocaleString()
+            };
+
+            state.withdrawals.unshift(reqObj);
+            addActivity(user.userId, "WITHDRAW_REQUEST", `Requested withdrawal of ₹${amt} to ${payoutDest}`, amt);
+            saveState();
+            renderAll();
+            closeModal("actionModal");
+            showToast("Withdrawal request sent to Admin Panel!");
+          });
+          return;
+        }
+
+        if (action === "open-referrals") {
+          renderProfileTab("settings-referrals");
+          openModal("profileModal");
+          return;
+        }
+
+        if (action === "open-income") {
+          renderProfileTab("settings-income");
+          openModal("profileModal");
+        }
+      }
+
+      // Profile -> Settings Sub-Tabs
+      document.querySelectorAll("#profileTabs .sub-tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          renderProfileTab(btn.getAttribute("data-ptab"));
+        });
+      });
+
+      function renderProfileTab(tabName) {
+        const user = getCurrentUser();
+        if (!user) return;
+        const m = computeUserMetrics(user);
+
+        document.querySelectorAll("#profileTabs .sub-tab-btn").forEach((b) => {
+          b.classList.toggle("active", b.getAttribute("data-ptab") === tabName);
+        });
+
+        const container = document.getElementById("profileTabContent");
+
+        if (tabName === "settings-overview") {
+          container.innerHTML = `
+            <div class="info-box">
+              <div><strong>Name:</strong> ${user.name}</div>
+              <div><strong>User ID:</strong> ${user.userId}</div>
+              <div><strong>Mobile:</strong> ${user.mobile}</div>
+              <div><strong>Sponsor ID:</strong> ${user.sponsorId || "None"}</div>
+              <div><strong>Account Status:</strong> ${user.isActive ? "ACTIVE" : "INACTIVE"}</div>
+              <div><strong>Joined:</strong> ${user.createdAt}</div>
+            </div>
+          `;
+          return;
+        }
+
+        if (tabName === "settings-gateway") {
+          container.innerHTML = `
+            <div class="info-box">
+              <div><strong>Activation / Gateway Fee:</strong> ₹${Number(state.activationFee || 499)}</div>
+              <div><strong>Admin Receive UPI:</strong> ${state.upiId || "safalbharat@upi"}</div>
+              <div><strong>Current ID Status:</strong> ${user.isActive ? "ACTIVE (Workable)" : "INACTIVE (Not Workable until payment received)"}</div>
+            </div>
+            <form id="gatewayPayForm">
+              <div class="form-group">
+                <label for="gatewayMethod">Select Payment Gateway</label>
+                <select id="gatewayMethod">
+                  <option value="UPI / QR Gateway">UPI / QR Gateway</option>
+                  <option value="Google Pay Gateway">Google Pay Gateway</option>
+                  <option value="PhonePe / Paytm Gateway">PhonePe / Paytm Gateway</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="gatewayTxnRef">Payment Reference / UTR Note</label>
+                <input type="text" id="gatewayTxnRef" placeholder="Enter transaction note or UTR" required />
+              </div>
+              <div class="form-group">
+                <label for="userPayoutUpiSave">Your Payout UPI / Bank ID (for receiving withdrawals)</label>
+                <input type="text" id="userPayoutUpiSave" value="${user.payoutUpi || ""}" placeholder="e.g. yourname@upi" />
+              </div>
+              <button type="submit" class="btn-success" style="width:100%;">Complete Payment &amp; Activate ID (₹${Number(state.activationFee || 499)})</button>
+            </form>
+          `;
+
+          document.getElementById("gatewayPayForm")?.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const method = document.getElementById("gatewayMethod").value;
+            const ref = document.getElementById("gatewayTxnRef").value.trim();
+            const payoutSave = document.getElementById("userPayoutUpiSave").value.trim();
+            const fee = Number(state.activationFee || 499);
+
+            user.payoutUpi = payoutSave || user.payoutUpi;
+            user.paymentReceivedTotal = Number(user.paymentReceivedTotal || 0) + fee;
+            user.isActive = true;
+
+            // Credit sponsor referral bonus if sponsor exists and is active
+            if (user.sponsorId) {
+              const sponsor = state.users.find((sp) => sp.userId === user.sponsorId);
+              if (sponsor && sponsor.isActive) {
+                const refBonus = Math.round(fee * 0.1);
+                sponsor.referralBonusIncome = Number(sponsor.referralBonusIncome || 0) + refBonus;
+                addActivity(sponsor.userId, "REFERRAL_BONUS", `Referral activation bonus from ${user.userId}`, refBonus);
+              }
+            }
+
+            addActivity(user.userId, "PAYMENT_RECEIVED", `Paid ₹${fee} via ${method} (Ref: ${ref}) — ID Activated`, fee);
+            saveState();
+            renderAll();
+            renderProfileTab("settings-gateway");
+            showToast("Payment received! Your ID is now ACTIVE and workable.");
+          });
+          return;
+        }
+
+        if (tabName === "settings-referrals") {
+          const rowsHtml = m.directUsers.length === 0
+            ? `<tr><td colspan="4">No direct referrals yet. Share your User ID <strong>${user.userId}</strong> when new members sign up.</td></tr>`
+            : m.directUsers.map((d, idx) => `
+                <tr>
+                  <td>${idx + 1}</td>
+                  <td><strong>${d.userId}</strong></td>
+                  <td>${d.name}</td>
+                  <td><span class="status-pill ${d.isActive ? "pill-active" : "pill-pending"}">${d.isActive ? "ACTIVE" : "INACTIVE"}</span></td>
+                </tr>
+              `).join("");
+
+          container.innerHTML = `
+            <div class="info-box">
+              <div><strong>Your Referral User ID:</strong> ${user.userId}</div>
+              <div><strong>Total Direct Referrals:</strong> ${m.directCount}</div>
+              <div><strong>Total Indirect Team:</strong> ${m.indirectCount}</div>
+              <div><strong>Current Level Depth:</strong> ${m.levelDepth}</div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Referred User ID</th>
+                    <th>Name</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>${rowsHtml}</tbody>
+              </table>
+            </div>
+          `;
+          return;
+        }
+
+        if (tabName === "settings-income") {
+          container.innerHTML = `
+            <div class="section-title"><span>INCOME HEADS</span></div>
+            <div class="table-wrap" style="margin-bottom:14px;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>INCOME HEADS</th>
+                    <th>AMOUNTS</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Self Income</td><td>₹${m.selfIncome}</td></tr>
+                  <tr><td>One Time Level Income</td><td>₹${m.oneTimeLevelIncome}</td></tr>
+                  <tr><td>Daily Level Income</td><td>₹${m.dailyLevelIncome}</td></tr>
+                  <tr><td>Return Package Income</td><td>₹${m.returnPackageIncome}</td></tr>
+                  <tr><td>Reward Income</td><td>₹${m.rewardIncome}</td></tr>
+                  <tr><td>Bonanza Income</td><td>₹${m.bonanzaIncome}</td></tr>
+                  <tr><td><strong>EARNINGS TOTAL</strong></td><td><strong>₹${m.earningsTotal}</strong></td></tr>
+                  <tr><td><strong>WITHDRAWALS TOTAL</strong></td><td><strong>₹${m.approvedWithdrawals + m.pendingWithdrawals}</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="section-title"><span>SUMMARY</span></div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>SUMMARY</th>
+                    <th>AMOUNTS</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Nett Payout</td><td>₹${m.earningsTotal - m.approvedWithdrawals}</td></tr>
+                  <tr><td>Total Withdrawals</td><td>₹${m.approvedWithdrawals + m.pendingWithdrawals}</td></tr>
+                  <tr><td><strong>Wallet Balance</strong></td><td><strong>₹${m.walletBalance}</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          `;
+          return;
+        }
+
+        if (tabName === "settings-password") {
+          container.innerHTML = `
+            <form id="changePasswordForm">
+              <div class="form-group">
+                <label for="currentPwdInput">Current Password</label>
+                <input type="password" id="currentPwdInput" required />
+              </div>
+              <div class="form-group">
+                <label for="newPwdInput">New Password</label>
+                <input type="password" id="newPwdInput" required />
+              </div>
+              <div class="form-group">
+                <label for="confirmPwdInput">Confirm New Password</label>
+                <input type="password" id="confirmPwdInput" required />
+              </div>
+              <button type="submit" class="btn-primary" style="width:100%;">Update Password</button>
+            </form>
+          `;
+
+          document.getElementById("changePasswordForm")?.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const cur = document.getElementById("currentPwdInput").value;
+            const nxt = document.getElementById("newPwdInput").value;
+            const cnf = document.getElementById("confirmPwdInput").value;
+
+            if (cur !== user.password) {
+              showToast("Current password is incorrect.");
+              return;
+            }
+            if (nxt !== cnf || nxt.length < 4) {
+              showToast("New passwords must match and be at least 4 characters.");
+              return;
+            }
+            user.password = nxt;
+            addActivity(user.userId, "PASSWORD_CHANGED", `User ${user.userId} changed password`, 0);
+            saveState();
+            e.target.reset();
+            showToast("Password updated successfully!");
+          });
+          return;
+        }
+
+        if (tabName === "settings-help") {
+          container.innerHTML = `
+            <div class="info-box">
+              <div><strong>Help &amp; Support Desk</strong></div>
+              <div style="margin-top:6px;">Support Contact: <strong>${state.supportContact || "support@safalbharat.example"}</strong></div>
+              <div style="margin-top:6px;">Need ID activation, task link help, or withdrawal status? Contact support with your User ID (<strong>${user.userId}</strong>).</div>
+            </div>
+          `;
+        }
+      }
+
+      // Admin Authentication
+      document.getElementById("adminLoginForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const aid = document.getElementById("adminIdInput").value.trim();
+        const apass = document.getElementById("adminPassInput").value;
+
+        if (aid === state.adminAuth.adminId && apass === state.adminAuth.adminPass) {
+          state.adminLoggedIn = true;
+          saveState();
+          e.target.reset();
+          closeModal("adminLoginModal");
+          renderAdminTab("admin-overview");
+          openModal("adminPanelModal");
+          showToast("Admin Panel unlocked.");
+        } else {
+          showToast("Invalid Admin ID or Password.");
+        }
+      });
+
+      document.getElementById("adminLockBtn").addEventListener("click", () => {
+        state.adminLoggedIn = false;
+        saveState();
+        closeModal("adminPanelModal");
+        showToast("Admin Panel locked.");
+      });
+
+      document.querySelectorAll("#adminTabs .sub-tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          renderAdminTab(btn.getAttribute("data-atab"));
+        });
+      });
+
+      function renderAdminTab(tabName) {
+        if (!state.adminLoggedIn) return;
+
+        document.querySelectorAll("#adminTabs .sub-tab-btn").forEach((b) => {
+          b.classList.toggle("active", b.getAttribute("data-atab") === tabName);
+        });
+
+        const container = document.getElementById("adminTabContent");
+
+        if (tabName === "admin-overview") {
+          const totalCustomers = state.users.length;
+          const totalPaymentReceived = state.users.reduce((sum, u) => sum + Number(u.paymentReceivedTotal || 0), 0);
+          const currentDay = getEffectiveDateKey();
+          const todayWithdrawalsAmt = state.withdrawals
+            .filter((w) => w.dateKey === currentDay)
+            .reduce((sum, w) => sum + Number(w.amount || 0), 0);
+          const pendingWithdrawalToGive = state.withdrawals
+            .filter((w) => w.status === "PENDING")
+            .reduce((sum, w) => sum + Number(w.amount || 0), 0);
+
+          container.innerHTML = `
+            <div class="metrics-grid" style="margin-bottom:16px;">
+              <div class="metric-box">
+                <div class="metric-val">${totalCustomers}</div>
+                <div class="metric-lbl">REGISTERED CUSTOMERS</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-val">₹${totalPaymentReceived}</div>
+                <div class="metric-lbl">PAYMENT RECEIVED</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-val">₹${todayWithdrawalsAmt}</div>
+                <div class="metric-lbl">TODAY'S WITHDRAWAL</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-val">₹${pendingWithdrawalToGive}</div>
+                <div class="metric-lbl">WITHDRAWAL TO GIVE</div>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              <button type="button" class="btn-warning" id="simNextDayBtn">Simulate Next Day (Auto Daily Tasks)</button>
+            </div>
+          `;
+
+          document.getElementById("simNextDayBtn")?.addEventListener("click", () => {
+            state.simulatedDayOffset = Number(state.simulatedDayOffset || 0) + 1;
+            ensureDailyTasks();
+            saveState();
+            renderAll();
+            renderAdminTab("admin-overview");
+            showToast("Simulated next day — automatic daily tasks refreshed!");
+          });
+          return;
+        }
+
+        if (tabName === "admin-tasks") {
+          const taskRows = state.tasks.map((t) => `
+            <tr>
+              <td>${t.id}</td>
+              <td><strong>${t.title}</strong></td>
+              <td><a href="${t.url}" target="_blank" rel="noopener noreferrer">${t.url}</a></td>
+              <td>₹${t.reward}</td>
+              <td><span class="status-pill ${t.visible ? "pill-active" : "pill-rejected"}">${t.visible ? "SHOWN" : "HIDDEN"}</span></td>
+              <td style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="btn-dark toggle-task-vis" data-tid="${t.id}" style="padding:5px 9px;font-size:11.5px;">
+                  ${t.visible ? "Hide" : "Show"}
+                </button>
+                <button type="button" class="btn-danger del-task-btn" data-tid="${t.id}" style="padding:5px 9px;font-size:11.5px;">Delete</button>
+              </td>
+            </tr>
+          `).join("");
+
+          container.innerHTML = `
+            <form id="addTaskForm" style="margin-bottom:18px;">
+              <div class="section-title"><span>Add New Task with Paste Link</span></div>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;">
+                <div class="form-group">
+                  <label for="newTaskTitle">Task Title</label>
+                  <input type="text" id="newTaskTitle" required placeholder="e.g. Watch Promo Link" />
+                </div>
+                <div class="form-group">
+                  <label for="newTaskUrl">Paste Task Link (URL)</label>
+                  <input type="url" id="newTaskUrl" required placeholder="https://..." />
+                </div>
+                <div class="form-group">
+                  <label for="newTaskReward">Reward (₹)</label>
+                  <input type="number" id="newTaskReward" min="1" value="25" required />
+                </div>
+                <div class="form-group">
+                  <label for="newTaskVisible">Visibility</label>
+                  <select id="newTaskVisible">
+                    <option value="true">Show to Users</option>
+                    <option value="false">Hide from Users</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="btn-success">Publish Task</button>
+            </form>
+
+            <div class="section-title"><span>Manage Tasks &amp; Next Pay Task</span></div>
+            <div class="table-wrap" style="margin-bottom:18px;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Title</th>
+                    <th>Link</th>
+                    <th>Reward</th>
+                    <th>Visibility</th>
+                    <th>Controls</th>
+                  </tr>
+                </thead>
+                <tbody>${taskRows || `<tr><td colspan="6">No tasks added yet.</td></tr>`}</tbody>
+              </table>
+            </div>
+
+            <form id="nextPayConfigForm">
+              <div class="section-title"><span>Configure Next Pay Task</span></div>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;">
+                <div class="form-group">
+                  <label for="npTitleInput">Next Pay Task Title</label>
+                  <input type="text" id="npTitleInput" value="${state.nextPayTask.title}" required />
+                </div>
+                <div class="form-group">
+                  <label for="npRewardInput">Reward (₹)</label>
+                  <input type="number" id="npRewardInput" min="0" value="${state.nextPayTask.reward}" required />
+                </div>
+                <div class="form-group">
+                  <label for="npLinkInput">Task Link</label>
+                  <input type="url" id="npLinkInput" value="${state.nextPayTask.link}" required />
+                </div>
+              </div>
+              <button type="submit" class="btn-purple">Save Next Pay Task</button>
+            </form>
+          `;
+
+          document.getElementById("addTaskForm")?.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const title = document.getElementById("newTaskTitle").value.trim();
+            const url = document.getElementById("newTaskUrl").value.trim();
+            const reward = Number(document.getElementById("newTaskReward").value || 0);
+            const visible = document.getElementById("newTaskVisible").value === "true";
+
+            state.tasks.unshift({
+              id: "TSK-" + Math.floor(100 + Math.random() * 900),
+              title,
+              url,
+              reward,
+              visible,
+              assignedDate: getEffectiveDateKey()
+            });
+            addActivity("ADMIN", "TASK_CREATED", `Added task "${title}" (${url})`, reward);
+            saveState();
+            renderAll();
+            renderAdminTab("admin-tasks");
+            showToast("Task added!");
+          });
+
+          container.querySelectorAll(".toggle-task-vis").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const tid = btn.getAttribute("data-tid");
+              const t = state.tasks.find((item) => item.id === tid);
+              if (t) {
+                t.visible = !t.visible;
+                saveState();
+                renderAll();
+                renderAdminTab("admin-tasks");
+                showToast(`Task ${t.id} visibility updated.`);
+              }
+            });
+          });
+
+          container.querySelectorAll(".del-task-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const tid = btn.getAttribute("data-tid");
+              state.tasks = state.tasks.filter((item) => item.id !== tid);
+              saveState();
+              renderAll();
+              renderAdminTab("admin-tasks");
+              showToast(`Task ${tid} deleted.`);
+            });
+          });
+
+          document.getElementById("nextPayConfigForm")?.addEventListener("submit", (e) => {
+            e.preventDefault();
+            state.nextPayTask = {
+              title: document.getElementById("npTitleInput").value.trim(),
+              reward: Number(document.getElementById("npRewardInput").value || 0),
+              link: document.getElementById("npLinkInput").value.trim(),
+              visible: true
+            };
+            saveState();
+            renderAll();
+            showToast("Next Pay Task updated!");
+          });
+          return;
+        }
+
+        if (tabName === "admin-ads") {
+          container.innerHTML = `
+            <form id="adsBrandingForm">
+              <div class="section-title"><span>Ads, Gateway &amp; Brand Controls</span></div>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;">
+                <div class="form-group">
+                  <label for="brandNameInput">Platform Brand Name</label>
+                  <input type="text" id="brandNameInput" value="${state.brandName}" required />
+                </div>
+                <div class="form-group">
+                  <label for="activationFeeInput">Activation Gateway Fee (₹)</label>
+                  <input type="number" id="activationFeeInput" min="1" value="${state.activationFee}" required />
+                </div>
+                <div class="form-group">
+                  <label for="adminUpiInput">Admin Receive UPI</label>
+                  <input type="text" id="adminUpiInput" value="${state.upiId}" required />
+                </div>
+                <div class="form-group">
+                  <label for="adEnabledSelect">Ad Banner Visibility</label>
+                  <select id="adEnabledSelect">
+                    <option value="true" ${state.adBanner.enabled ? "selected" : ""}>Show Ad Banner</option>
+                    <option value="false" ${!state.adBanner.enabled ? "selected" : ""}>Hide Ad Banner</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="adTitleInput">Ad Headline</label>
+                <input type="text" id="adTitleInput" value="${state.adBanner.title}" required />
+              </div>
+              <div class="form-group">
+                <label for="adTextInput">Ad Message</label>
+                <input type="text" id="adTextInput" value="${state.adBanner.text}" required />
+              </div>
+              <div class="form-group">
+                <label for="adLinkInput">Ad Link (URL)</label>
+                <input type="url" id="adLinkInput" value="${state.adBanner.link}" required />
+              </div>
+              <button type="submit" class="btn-primary">Save Ads &amp; Settings</button>
+            </form>
+          `;
+
+          document.getElementById("adsBrandingForm")?.addEventListener("submit", (e) => {
+            e.preventDefault();
+            state.brandName = document.getElementById("brandNameInput").value.trim() || "SAFAL BHARAT";
+            state.activationFee = Number(document.getElementById("activationFeeInput").value || 499);
+            state.upiId = document.getElementById("adminUpiInput").value.trim();
+            state.adBanner = {
+              enabled: document.getElementById("adEnabledSelect").value === "true",
+              title: document.getElementById("adTitleInput").value.trim(),
+              text: document.getElementById("adTextInput").value.trim(),
+              link: document.getElementById("adLinkInput").value.trim()
+            };
+            saveState();
+            renderAll();
+            showToast("Ads & platform settings saved!");
+          });
+          return;
+        }
+
+        if (tabName === "admin-withdrawals") {
+          const rows = state.withdrawals.length === 0
+            ? `<tr><td colspan="6">No withdrawal requests received yet.</td></tr>`
+            : state.withdrawals.map((w) => {
+                const pillClass = w.status === "APPROVED"
+                  ? "pill-approved"
+                  : w.status === "REJECTED"
+                    ? "pill-rejected"
+                    : "pill-pending";
+                return `
+                  <tr>
+                    <td>${w.id}</td>
+                    <td><strong>${w.userId}</strong> (${w.userName})</td>
+                    <td><strong>₹${w.amount}</strong></td>
+                    <td>${w.payoutDest}</td>
+                    <td><span class="status-pill ${pillClass}">${w.status}</span></td>
+                    <td style="display:flex;gap:6px;flex-wrap:wrap;">
+                      ${w.status === "PENDING"
+                        ? `<button type="button" class="btn-success wdr-approve-btn" data-wid="${w.id}" style="padding:5px 9px;font-size:11.5px;">Approve &amp; Pay</button>
+                           <button type="button" class="btn-danger wdr-reject-btn" data-wid="${w.id}" style="padding:5px 9px;font-size:11.5px;">Reject</button>`
+                        : `<span style="font-size:12px;color:#64748b;">Processed</span>`}
+                    </td>
+                  </tr>
+                `;
+              }).join("");
+
+          container.innerHTML = `
+            <div class="section-title"><span>Withdrawal Requests Queue</span></div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Request ID</th>
+                    <th>User</th>
+                    <th>Amount</th>
+                    <th>Payout Target</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>${rows}</tbody>
+              </table>
+            </div>
+          `;
+
+          container.querySelectorAll(".wdr-approve-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const wid = btn.getAttribute("data-wid");
+              const req = state.withdrawals.find((item) => item.id === wid);
+              if (req && req.status === "PENDING") {
+                req.status = "APPROVED";
+                addActivity(req.userId, "WITHDRAW_APPROVED", `Admin approved payout of ₹${req.amount} (${req.id})`, req.amount);
+                saveState();
+                renderAll();
+                renderAdminTab("admin-withdrawals");
+                showToast(`Approved withdrawal ${req.id} for ₹${req.amount}`);
+              }
+            });
+          });
+
+          container.querySelectorAll(".wdr-reject-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const wid = btn.getAttribute("data-wid");
+              const req = state.withdrawals.find((item) => item.id === wid);
+              if (req && req.status === "PENDING") {
+                req.status = "REJECTED";
+                addActivity(req.userId, "WITHDRAW_REJECTED", `Admin rejected withdrawal ${req.id} (₹${req.amount})`, req.amount);
+                saveState();
+                renderAll();
+                renderAdminTab("admin-withdrawals");
+                showToast(`Rejected withdrawal ${req.id}`);
+              }
+            });
+          });
+          return;
+        }
+
+        if (tabName === "admin-users") {
+          const userRows = state.users.length === 0
+            ? `<tr><td colspan="6">No registered customers yet.</td></tr>`
+            : state.users.map((u) => {
+                const um = computeUserMetrics(u);
+                return `
+                  <tr>
+                    <td><strong>${u.userId}</strong></td>
+                    <td>${u.name} (${u.mobile})</td>
+                    <td>${u.sponsorId || "-"}</td>
+                    <td>${um.directCount} / ${um.indirectCount}</td>
+                    <td>₹${Number(u.paymentReceivedTotal || 0)}</td>
+                    <td>
+                      <button type="button" class="btn-dark toggle-user-active-btn" data-uid="${u.userId}" style="padding:5px 9px;font-size:11.5px;">
+                        ${u.isActive ? "ACTIVE (Toggle)" : "INACTIVE (Activate)"}
+                      </button>
+                    </td>
+                  </tr>
+                `;
+              }).join("");
+
+          const logRows = state.activityLogs.slice(0, 30).map((l) => `
+            <tr>
+              <td>${l.timestamp}</td>
+              <td><strong>${l.actorId}</strong></td>
+              <td>${l.type}</td>
+              <td>${l.detail}</td>
+              <td>₹${l.amount}</td>
+            </tr>
+          `).join("");
+
+          container.innerHTML = `
+            <div class="section-title"><span>Registered Customers (${state.users.length})</span></div>
+            <div class="table-wrap" style="margin-bottom:18px;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>User ID</th>
+                    <th>Customer</th>
+                    <th>Sponsor</th>
+                    <th>Dir / Ind</th>
+                    <th>Paid</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>${userRows}</tbody>
+              </table>
+            </div>
+
+            <div class="section-title"><span>Live Customer Activity Log</span></div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Time</th>
+                    <th>User</th>
+                    <th>Event</th>
+                    <th>Details</th>
+                    <th>Amount</th>
+                  </tr>
+                </thead>
+                <tbody>${logRows || `<tr><td colspan="5">No activity recorded yet.</td></tr>`}</tbody>
+              </table>
+            </div>
+          `;
+
+          container.querySelectorAll(".toggle-user-active-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const uid = btn.getAttribute("data-uid");
+              const target = state.users.find((item) => item.userId === uid);
+              if (target) {
+                target.isActive = !target.isActive;
+                addActivity(target.userId, "ADMIN_STATUS_CHANGE", `Admin set ${target.userId} active=${target.isActive}`, 0);
+                saveState();
+                renderAll();
+                renderAdminTab("admin-users");
+                showToast(`Updated ${target.userId} status.`);
+              }
+            });
+          });
+        }
+      }
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
