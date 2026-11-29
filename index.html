@@ -516,8 +516,8 @@
         <button type="submit" class="btn-primary" style="width:100%;">Login to Dashboard</button>
       </form>
 
-       onsubmit="return verifyOTPBeforeSubmit(event)"<!-- Sign Up Form -->
-      <form id="signupForm" class="hidden">
+    <!-- Sign Up Form -->
+    <form id="signupForm" class="hidden">onsubmit="return verifyOTPBeforeSubmit(event)"
         <div class="form-group">
           <label for="signupName">Full Name</label>
           <input type="text" id="signupName" placeholder="Enter your full name" required />
@@ -2217,7 +2217,16 @@ function verifyOTPBeforeSubmit(event) {
     const sponsorInput = document.getElementById('reg-sponsor');
     if (sponsorInput) {
       sponsorInput.value = refCode;
-    }
+    }document.getElementById('copyUserIdBtn').addEventLstener('click', () => {
+  const userIdElement = document.getElementById('dashSponsorId');
+  if (userIdElement) {
+    const userId = userIdElement.innerText.trim();
+    const refLink = `${window.location.origin}${window.location.pathname}?ref=${userId}`;
+    navigator.clipboard.writeText(refLink).then(() => {
+      alert('रेफरल लिंक कॉपी हो गया!');
+    });
+  }
+});
   }
 });
   return true;
