@@ -2227,12 +2227,9 @@ function verifyOTPBeforeSubmit(event) {
     const refLink = `${window.location.origin}${window.location.pathname}?ref=${userId}`;
     navigator.clipboard.writeText(refLink).then(() => {
       alert('रेफरल लिंक कॉपी हो गया!');
-    });
-  }
+    
 });
-  }
-});
- function shareOnWhatsApp(text) {
+ function shareOnWhatsApp(text) 
   window.open(https://api.whatsapp.com/send?text=${encodeURIComponent(text)}, '_blank');
 }
 function shareOnFacebook(text) {
