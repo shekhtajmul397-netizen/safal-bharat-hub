@@ -2222,23 +2222,21 @@ function verifyOTPBeforeSubmit(event) {
       sponsorInput.value = refCode;
    }
 
-        document.getElementById('copyUserIdBtn')?.addEventListener('click', () => {
-            const userIdElement = document.getElementById('dashSponsorId');
+       document.getElementById('copyUserIdBtn')?.addEventListener('click', () => {
+    const userIdElement = document.getElementById('dashSponsorId');
 
-            if (userIdElement) {
-                const userId = userIdElement.innerText.trim();
+    if (userIdElement) {
+        const userId = userIdElement.innerText.trim();
 
-                const refLink = `${window.location.origin}${window.location.pathname}?ref=${userId}`;
+        const refLink = `${window.location.origin}${window.location.pathname}?ref=${userId}`;
 
-                navigator.clipboard.writeText(refLink)
-                    .then(() => {
-                        alert('रेफरल लिंक कॉपी हो गया!');
-                    })
-                    .catch(() => {
-                        alert('लिंक कॉपी नहीं हो पाया।');
-                    });
-            }
-        });
+        navigator.clipboard.writeText(refLink)
+            .then(() => {
+                alert('रेफरल लिंक कॉपी हो गया!');
+            })
+            .catch(() => {
+                alert('लिंक कॉपी नहीं हो पाया।');
+            });
     }
 });
 
