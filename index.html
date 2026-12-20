@@ -2239,10 +2239,9 @@ function verifyOTPBeforeSubmit(event) {
             });
     }
 });
-const currentUserId = userEl ? userEl.innerText.trim() : '';
-
+const currentUserId = document.getElementById('dashSponsorId')?.innerText.trim() || '';
 const shareLink = `${window.location.protocol}//${window.location.host}${window.location.pathname}?ref=${encodeURIComponent(currentUserId)}`;
-
+const shareLink = `${window.location.origin}${window.location.pathname}?ref=${encodeURIComponent(currentUserId)}`;
 
 const modalBody = document.getElementById('actionModalBody');
 
@@ -2307,7 +2306,6 @@ if (modalBody) {
 }
 
   return true;
-}
   </script>
 </body>
 </html>
