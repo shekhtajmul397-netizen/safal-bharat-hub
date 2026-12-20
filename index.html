@@ -2220,20 +2220,40 @@ function verifyOTPBeforeSubmit(event) {
     const sponsorInput = document.getElementById('reg-sponsor');
     if (sponsorInput) {
       sponsorInput.value = refCode;
-    }document.getElementById('copyUserIdBtn').addEventLstener('click', () => {
-  const userIdElement = document.getElementById('dashSponsorId');
-  if (userIdElement) {
-    const userId = userIdElement.innerText.trim();
-    const refLink = `${window.location.origin}${window.location.pathname}?ref=${userId}`;
-    navigator.clipboard.writeText(refLink).then(() => {
-      alert('रेफरल लिंक कॉपी हो गया!');
-    
+   }
+
+        document.getElementById('copyUserIdBtn')?.addEventListener('click', () => {
+            const userIdElement = document.getElementById('dashSponsorId');
+
+            if (userIdElement) {
+                const userId = userIdElement.innerText.trim();
+
+                const refLink = `${window.location.origin}${window.location.pathname}?ref=${userId}`;
+
+                navigator.clipboard.writeText(refLink)
+                    .then(() => {
+                        alert('रेफरल लिंक कॉपी हो गया!');
+                    })
+                    .catch(() => {
+                        alert('लिंक कॉपी नहीं हो पाया।');
+                    });
+            }
+        });
+    }
 });
- function shareOnWhatsApp(text) 
-  window.open`(https'://api.whatsapp.com/send?text=${encodeURIComponent(text)}, `_blank');
+
+function shareOnWhatsApp(text) {
+    window.open(
+        `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`,
+        '_blank'
+    );
 }
+
 function shareOnFacebook(text) {
-  window.open`(https'://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(text)}, `_blank');
+    window.open(
+        `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(text)}`,
+        '_blank'
+    );
 }
   return true;
 }
