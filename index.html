@@ -2239,7 +2239,56 @@ function verifyOTPBeforeSubmit(event) {
             });
     }
 });
+const currentUserId = userEl ? userEl.innerText.trim() : '';
 
+const shareLink = `${window.location.protocol}//${window.location.host}${window.location.pathname}?ref=${encodeURIComponent(currentUserId)}`;
+
+document.getElementById('actionModalBody').innerHTML = `
+  <div style="padding: 15px;">
+    <p>Share your referral link:</p>
+
+    <div style="margin: 10px 0; display: flex; gap: 5px;">
+      <input type="text" id="referralUrl"
+        value="${shareLink}" readonly
+        style="flex: 1; padding: 8px; border: 1px solid #ccc;">
+
+      <button id="copyReferralBtn" style="padding: 8px 15px;">
+        Copy
+      </button>
+    </div>
+
+    <div style="margin-top: 15px;">
+      <p>Instant Share:</p>
+
+      <button id="whatsappShareBtn"
+        style="background: #25D366; color: white; padding: 8px 15px;">
+        WhatsApp
+      </button>
+
+      <button id="facebookShareBtn"
+        style="background: #1877F2; color: white; padding: 8px 15px;">
+        Facebook
+      </button>
+    </div>
+  </div>
+`;
+
+document.getElementById('copyReferralBtn').onclick = async () => {
+    try {
+        await navigator.clipboard.writeText(shareLink);
+        alert('Link copied!');
+    } catch (error) {
+        alert('Copy failed!');
+    }
+};
+
+document.getElementById('whatsappShareBtn').onclick = () => {
+    shareOnWhatsApp(shareLink);
+};
+
+document.getElementById('facebookShareBtn').onclick = () => {
+    shareOnFacebook(shareLink);
+};
 function shareOnWhatsApp(text) {
     window.open(
         `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`,
