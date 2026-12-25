@@ -2206,104 +2206,54 @@ function generateAndSendOTP() {
   document.getElementById('otp-status').innerText = "OTP Sent! (Demo Code: " + generatedOTP + ")";
 }
 
+
 function verifyOTPBeforeSubmit(event) {
-  const entered = document.getElementById('reg-otp-input').value;
-  if (!generatedOTP || entered !== generatedOTP) {
-    event.preventDefault();
-    alert("Invalid or unverified OTP.");
-    return false;
-  }
-  window.addEventListener('DOMContentLoaded', () => {
-  const urlParams = new URLSearchParams(window.location.search);
-  const refCode = urlParams.get('ref');
-  if (refCode) {
-    const sponsorInput = document.getElementById('reg-sponsor');
-    if (sponsorInput) {
-      sponsorInput.value = refCode;
-   }
+    const entered = document.getElementById('reg-otp-input')?.value.trim();
 
-       document.getElementById('copyUserIdBtn')?.addEventListener('click', () => {
-    const userIdElement = document.getElementById('dashSponsorId');
-
-    if (userIdElement) {
-        const userId = userIdElement.innerText.trim();
-
-        const refLink = `${window.location.origin}${window.location.pathname}?ref=${userId}`;
-
-        navigator.clipboard.writeText(refLink)
-            .then(() => {
-                alert('रेफरल लिंक कॉपी हो गया!');
-            })
-            .catch(() => {
-                alert('लिंक कॉपी नहीं हो पाया।');
-            });
+    if (!generatedOTP || entered !== generatedOTP) {
+        event.preventDefault();
+        alert("Invalid or unverified OTP.");
+        return false;
     }
-});
-const currentUserId = document.getElementById('dashSponsorId')?.innerText.trim() || '';
-const shareLink = `${window.location.protocol}//${window.location.host}${window.location.pathname}?ref=${encodeURIComponent(currentUserId)}`;
 
-
-const modalBody = document.getElementById('actionModalBody');
-
-if (modalBody) {
-    modalBody.innerHTML = `
-        <div style="padding:15px;">
-            <p>Share your referral link:</p>
-
-            <div style="display:flex; gap:5px; margin:10px 0;">
-                <input
-                    type="text"
-                    id="referralUrl"
-                    readonly
-                    style="flex:1; padding:8px; border:1px solid #ccc;"
-                >
-                <button id="copyReferralBtn">
-                    Copy
-                </button>
-            </div>
-
-            <div style="margin-top:15px;">
-                <p>Instant Share:</p>
-
-                <button id="whatsappShareBtn"
-                    style="background:#25D366;color:white;padding:8px 15px;">
-                    WhatsApp
-                </button>
-
-                <button id="facebookShareBtn"
-                    style="background:#1877F2;color:white;padding:8px 15px;">
-                    Facebook
-                </button>
-            </div>
-        </div>
-    `;
-
-    document.getElementById('referralUrl').value = shareLink;
-
-    document.getElementById('copyReferralBtn').onclick = async () => {
-        try {
-            await navigator.clipboard.writeText(shareLink);
-            alert('Link copied successfully!');
-        } catch (error) {
-            alert('Copy failed!');
-        }
-    };
-
-    document.getElementById('whatsappShareBtn').onclick = () => {
-        const message = `Join using my referral link: ${shareLink}`;
-        window.open(
-            `https://api.whatsapp.com/send?text=${encodeURIComponent(message)}`,
-            '_blank'
-        );
-    };
-
-    document.getElementById('facebookShareBtn').onclick = () => {
-        window.open(
-            `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareLink)}`,
-            '_blank'
-        );
-    };
+    return true;
 }
+
+document.addEventListener('DOMContentLoaded', () => {
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const refCode = urlParams.get('ref');
+
+    const sponsorInput = document.getElementById('signupSponsorId');
+
+    if (refCode && sponsorInput) {
+        sponsorInput.value = refCode;
+    }
+
+    const copyUserIdBtn = document.getElementById('copyUserIdBtn');
+
+    if (copyUserIdBtn) {
+        copyUserIdBtn.addEventListener('click', async () => {
+
+            const userId = document.getElementById('dashSponsorId')?.innerText.trim();
+
+            if (!userId || userId === 'None') {
+                alert('User ID not found!');
+                return;
+            }
+
+            const refLink = `${window.location.origin}${window.location.pathname}?ref=${encodeURIComponent(userId)}`;
+
+            try {
+                await navigator.clipboard.writeText(refLink);
+                alert('Referral link copied successfully!');
+            } catch (error) {
+                alert('Copy failed!');
+            }
+        });
+    }
+
+});
 
 
   </script>
