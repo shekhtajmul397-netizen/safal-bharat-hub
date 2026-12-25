@@ -1,0 +1,15 @@
+
+{
+  "name": "safal-bharat-backend",
+  "version": "1.0.0",
+  "description": "Safal Bharat payment backend",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "razorpay": "^2.9.6",
+    "dotenv": "^16.4.7"
+  }
+}
