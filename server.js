@@ -3,10 +3,18 @@ const express = require("express");
 const Razorpay = require("razorpay");
 const crypto = require("crypto");
 require("dotenv").config();
+const mongoose = require("mongoose");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-
+// MongoDB Database Connection
+mongoose.connect(process.env.MONGODB_URI)
+  .then(() => {
+    console.log("Safal Bharat Database Connected");
+  })
+  .catch((error) => {
+    console.error("MongoDB Connection Failed:", error.message);
+  });
 // Webhook के लिए raw body जरूरी है।
 app.use("/api/webhook", express.raw({ type: "application/json" }));
 app.use(express.json());
