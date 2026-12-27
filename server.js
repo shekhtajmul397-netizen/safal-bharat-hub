@@ -7,14 +7,7 @@ const mongoose = require("mongoose");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-// MongoDB Database Connection
-mongoose.connect(process.env.MONGODB_URI)
-  .then(() => {
-    console.log("Safal Bharat Database Connected");
-  })
-  .catch((error) => {
-    console.error("MongoDB Connection Failed:", error.message);
-  });
+
 // Webhook के लिए raw body जरूरी है।
 app.use("/api/webhook", express.raw({ type: "application/json" }));
 app.use(express.json());
@@ -132,6 +125,22 @@ app.post("/api/webhook", (req, res) => {
   });
 });
 
-app.listen(PORT, () => {
-  console.log(`Safal Bharat backend running on port ${PORT}`);
-});
+async function startServer() {
+  try {
+    await mongoose.connect(process.env.MONGODB_URI, {
+      serverSelectionTimeoutMS: 15000
+    });
+
+    console.log("Safal Bharat Database Connected");
+
+    app.listen(PORT, () => {
+      console.log(`Safal Bharat backend running on port ${PORT}`);
+    });
+
+  } catch (error) {
+    console.error("MongoDB Connection Failed:", error.message);
+    process.exit(1);
+  }
+}
+
+startServer();
