@@ -1,22 +1,34 @@
 
+
 const express = require("express");
 const Razorpay = require("razorpay");
 const crypto = require("crypto");
-require("dotenv").config();
 const mongoose = require("mongoose");
+require("dotenv").config();
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// Webhook के लिए raw body जरूरी है।
+// Webhook raw body
 app.use("/api/webhook", express.raw({ type: "application/json" }));
+
+// JSON middleware
 app.use(express.json());
 
 // Health check
 app.get("/", (req, res) => {
-  res.json({
+  res.status(200).json({
     app: "Safal Bharat",
     status: "Backend running"
+  });
+});
+
+// Database status
+app.get("/api/db-status", (req, res) => {
+  const connected = mongoose.connection.readyState === 1;
+
+  res.status(connected ? 200 : 503).json({
+    database: connected ? "Connected" : "Not connected"
   });
 });
 
@@ -35,12 +47,12 @@ function getRazorpay() {
   });
 }
 
-// Create a test order
+// Create test order
 app.post("/api/create-order", async (req, res) => {
   try {
     const amount = Number(req.body.amount);
 
-    // Demo limit: ₹1 to ₹10 only.
+    // Demo limit: ₹1 to ₹10
     if (!Number.isInteger(amount) || amount < 1 || amount > 10) {
       return res.status(400).json({
         error: "Invalid demo amount"
@@ -55,21 +67,23 @@ app.post("/api/create-order", async (req, res) => {
       receipt: "sb_demo_" + crypto.randomUUID()
     });
 
-    res.json({
+    return res.status(200).json({
       orderId: order.id,
       amount: order.amount,
       currency: order.currency,
       keyId: process.env.RAZORPAY_KEY_ID
     });
+
   } catch (error) {
     console.error("Order creation failed:", error.message);
-    res.status(500).json({
+
+    return res.status(500).json({
       error: "Could not create test order"
     });
   }
 });
 
-// Verify checkout signature
+// Verify payment signature
 app.post("/api/verify-payment", (req, res) => {
   try {
     const {
@@ -81,10 +95,12 @@ app.post("/api/verify-payment", (req, res) => {
     if (
       !razorpay_order_id ||
       !razorpay_payment_id ||
-      !razorpay_signature
+      !razorpay_signature ||
+      !process.env.RAZORPAY_KEY_SECRET
     ) {
       return res.status(400).json({
-        verified: false
+        verified: false,
+        error: "Missing payment information"
       });
     }
 
@@ -93,54 +109,63 @@ app.post("/api/verify-payment", (req, res) => {
       .update(razorpay_order_id + "|" + razorpay_payment_id)
       .digest("hex");
 
-    const valid = crypto.timingSafeEqual(
-      Buffer.from(expectedSignature, "hex"),
-      Buffer.from(razorpay_signature, "hex")
+    const receivedSignature = Buffer.from(
+      razorpay_signature,
+      "hex"
     );
 
-    if (!valid) {
+    const expectedBuffer = Buffer.from(
+      expectedSignature,
+      "hex"
+    );
+
+    if (
+      receivedSignature.length !== expectedBuffer.length ||
+      !crypto.timingSafeEqual(expectedBuffer, receivedSignature)
+    ) {
       return res.status(400).json({
         verified: false
       });
     }
 
-    // Demo only: this does not activate a user account.
-    res.json({
+    return res.status(200).json({
       verified: true,
-      message: "Signature verified. Check payment status on the server before activation."
+      message: "Payment signature verified. Confirm payment status on the server before activation."
     });
+
   } catch (error) {
     console.error("Verification failed:", error.message);
-    res.status(500).json({
-      verified: false
+
+    return res.status(500).json({
+      verified: false,
+      error: "Payment verification failed"
     });
   }
 });
 
-// Webhook endpoint placeholder.
-// Configure webhook signature verification before processing events.
+// Webhook placeholder
 app.post("/api/webhook", (req, res) => {
-  res.status(501).json({
+  return res.status(501).json({
     message: "Webhook verification and processing are not configured yet."
   });
 });
 
-async function startServer() {
-  try {
-    await mongoose.connect(process.env.MONGODB_URI, {
-      serverSelectionTimeoutMS: 15000
-    });
+// Start server FIRST so Render can detect the port
+app.listen(PORT, () => {
+  console.log(`Safal Bharat backend running on port ${PORT}`);
+});
 
+// Connect MongoDB separately
+if (!process.env.MONGODB_URI) {
+  console.error("MONGODB_URI is missing in environment variables");
+} else {
+  mongoose.connect(process.env.MONGODB_URI, {
+    serverSelectionTimeoutMS: 15000
+  })
+  .then(() => {
     console.log("Safal Bharat Database Connected");
-
-    app.listen(PORT, () => {
-      console.log(`Safal Bharat backend running on port ${PORT}`);
-    });
-
-  } catch (error) {
+  })
+  .catch((error) => {
     console.error("MongoDB Connection Failed:", error.message);
-    process.exit(1);
-  }
+  });
 }
-
-startServer();
